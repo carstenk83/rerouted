@@ -1986,7 +1986,7 @@ function shortRight(c,t){
   if(m=t.match(/^Free (?:rebooking|change) (?:on|to) any (\w+) flight/))return [`Rebook on any ${m[1]} flight`,'May be free'];
   if(/^Free rebooking if/.test(t))return ['Free rebooking','If you miss it'];
   if(/^Free change, even on a Basic/.test(t))return ['Change flights','May be free, even Basic'];
-  if(m=t.match(/^(?:Same-day|Confirmed) change: (.+)$/)){const v=m[1];return ['Same-day change',/^free/i.test(v)?'May be free':(v.match(/^\$\d+/)||[v])[0]]}
+  if(m=t.match(/^(?:Same-day|Confirmed) change: (.+)$/)){const v=m[1];return ['Same-day change',/^free/i.test(v)?'May be free, same fare':(v.match(/^\$\d+/)||[v])[0]]}
   if(/^Same-day standby/.test(t))return ['Standby','Usually free'];
   if(/^Free change: often free/.test(t))return ['Free change','Often free'];
   if(/^Free change: over 1 hr/.test(t))return ['Free change','1 hr+'];
